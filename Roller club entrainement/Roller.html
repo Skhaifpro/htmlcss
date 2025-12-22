@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roller Club</title>
+    <link rel="stylesheet" href="/Assets/css/roller.css">
+</head>
+<body>
+    <!--header (logo, liens ancre, bouton form)-->
+    <header>
+
+        <nav>
+            <div class="logo">
+                <img src="/Assets/Images/Logo.svg" alt="Le logo de Roller club">
+            </div>
+
+            <div class="ancres">
+                <ul>
+                    <li><a href="#age">Age</a></li>
+                    <li><a href="#niveaux">Niveaux</a></li>
+                    <li><a href="#temoinages">Témoignages</a></li>
+                    <li><a href="#formulaire">Formulaire</a></li>
+                </ul>
+            </div>
+            
+            <div class="bouton">
+                <button a href="#inscription">Inscription</a></button>
+            </div>    
+        
+        
+        </nav>
+
+        <div class="hero_section">
+            <h1>Roller Club</h1>
+            <div class="hero_roller">
+        <!-- L'image et le rectangle sont frères -->
+                <div class="rectangle_rose"></div>
+                <div class="img_roller">
+            <img src="/Assets/Images/Illustration_sans_titre (1).png" alt="Illustration de roller">
+        </div>
+    </div>
+</div>
+
+    </header>
+
+    <main>
+
+    <section class="identite_club">
+    <h2>Qui sommes nous ?</h2>
+    
+    <p>Nous sommes un club de roller basé à Mourenx, ouvert à tous ceux qui veulent apprendre, progresser et partager une passion commune.</p>
+    
+    <p>Que tu sois débutant ou déjà à l'aise sur tes roulettes, notre objectif est de t'aider à rouler en confiance, dans une ambiance chaleureuse et motivante.</p>
+    
+    <p>Nous mettons l'accent sur la sécurité, la progression et le plaisir, grâce à des séances adaptées à chaque niveau.</p>
+    
+    <p>Notre équipe accompagne enfants, ados et adultes avec patience et bonne humeur. Ici, chacun avance à son rythme… mais toujours avec le sourire.</p>
+</section>
+
+    <section class="age" id="age">
+        <div class="ages">
+            <table>
+            <thead>
+                <tr class="h_choix">
+                    <th>Séances adultes</th>
+                    <th>Séances enfants</th>
+                </tr>
+            </thead>
+            <tbody class="p_choix">
+            <tr>
+                <td>Des sessions adaptées pour progresser à ton rythme <br> <br> 
+                    Nos séances adultes sont pensées pour tous les niveaux, du débutant qui veut apprendre les bases au pratiquant qui souhaite améliorer sa technique. <br> <br> 
+                    On travaille l’équilibre, la maîtrise, les virages et la sécurité, le tout dans une ambiance détendue et motivante. Pas de pression : chacun avance à son rythme.</td>
+                <td>Apprendre en s’amusant en toute sécurité. <br> <br> 
+                    Encadrées par des coachs bienveillants. On y apprend l’équilibre, les freinages et les déplacements simples à travers des jeux et petits défis amusants. <br> <br> 
+                    L’objectif : progresser sans stress, gagner confiance et surtout… s’amuser</td>
+            </tr>
+            </tbody>
+            </table>
+    </div>
+    </section>
+
+
+    <section class="niveaux" id="niveaux">
+        <div class="carte_debutant">
+            <h2 class="nvx_h2">Débutant</h2>
+            <p> Tu découvre le roller</p>
+            <p>Tu veux apprendre l’équilibre et freiner</p>
+            <p>Tu n’es pas encore à l’aise pour tourner ou rouler vite</p>
+        </div>
+
+        <div class="carte_intermediaire">
+            <h2 class="nvx_h2">Intermédiaire</h2>
+            <p>Tu roules déjà sans difficulté
+            Tu maîtrises les virages simples et le freinage
+            Tu veux apprendre les bases du slalom et gagner en fluidité</p>
+        </div>
+
+        <div class="carte_pro">
+            <h2 class="nvx_h2">Pro</h2>
+            <p>Tu es totalement à l’aise en vitesse et contrôle 
+            Tu maîtrises les freinages avancés et les virages techniques
+            Tu veux apprendre figures, sauts et amélioration de performance</p>
+        </div>
+    </section>
+
+    <section class="temoignages" id="temoignages">
+    <h2>Témoignages</h2>
+    
+    <!-- ✅ Inputs radio DIRECTEMENT dans la section (pas dans une div) -->
+    <input type="radio" name="carousel" id="slide1" checked>
+    <input type="radio" name="carousel" id="slide2">
+    <input type="radio" name="carousel" id="slide3">
+
+    <!-- Conteneur du carousel -->
+    <div class="carousel-container">
+        <div class="carousel-wrap">
+            
+            <!-- Témoignage 1 -->
+            <article class="temoignage-item">
+                <blockquote>
+                    Génial, mes enfants adore le roller et se défoule après l'école.
+                </blockquote>
+                <div class="auteur">
+                    <p>Dominique Martin</p>
+                </div>
+            </article>
+
+            <!-- Témoignage 2 -->
+            <article class="temoignage-item">
+                <blockquote>
+                    J'adore ce club, je revis enfin après ma dépression.
+                </blockquote>
+                <div class="auteur">
+                    <p>Géraldine Boyard</p>
+                </div>
+            </article>
+
+            <!-- Témoignage 3 -->
+            <article class="temoignage-item">
+                <blockquote>
+                    Mon épouse adore le roller et m'y a embarqué. Au final, je trouve ça génial.
+                </blockquote>
+                <div class="auteur">
+                    <p>Christopher Peugeot</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <!-- Points de navigation -->
+    <div class="carousel-points">
+        <label for="slide1" title="Témoignage 1"></label>
+        <label for="slide2" title="Témoignage 2"></label>
+        <label for="slide3" title="Témoignage 3"></label>
+    </div>
+</section>
+
+    
+        <!---Le Formulaire d'inscription gratuite au club de rolller pour la remière séances gratuites-->
+        <section class="formulaire" id="formulaire">
+    
+    <h3>Venez essayer le roller avec une séance test offerte</h3>
+
+    <div class="formu_div">
+        <form action="" method="post">
+            
+            <!-- Prénom -->
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prénom" required>
+
+            <!-- Nom -->
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" required>
+
+            <!-- Email -->
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="exemple@email.com" required>
+        
+            <!-- Date de naissance -->
+            <label for="date">Date de naissance</label>
+            <input type="date" id="date" name="date" required>
+
+            <!-- Choix Enfant/Adulte -->
+            <label>Vous êtes :</label>
+            <div class="radio-group">
+                <div>
+                    <input type="radio" id="enfant" name="age" value="enfant" required>
+                    <label for="enfant">Enfant</label>
+                </div>
+                <div>
+                    <input type="radio" id="adulte" name="age" value="adulte">
+                    <label for="adulte">Adulte</label>
+                </div>
+            </div>
+        
+            <!-- Bouton -->
+            <button type="submit">Envoyer ma demande</button>
+    
+        </form>
+    </div>
+</section>
+        </main>
+            </body>
+
+    <footer>
+        <div class="reseau">
+            <a href="https://github.com/Skhaifpro">Lien github</a>
+        </div>
+        <div class="copyright">
+            <p>&#169;Kh Sarah | Tous droits réservés</p>
+        </div>
+        <div class="mentions-legales">
+            <a href="/Pages/mentions_legales.html">Mentions-légales</a>
+        </div>      
+    </footer>
+
+</html>

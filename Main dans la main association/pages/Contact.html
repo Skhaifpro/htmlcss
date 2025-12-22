@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- META SEO - Pour Google et les moteurs de recherche -->
+    <meta name="description" content="Main dans la Main - Association humanitaire pour les personnes en précarité. 2500+ repas distribués, 120 bénévoles actifs dans 15 villes.">
+    <meta name="keywords" content="association humanitaire, aide précarité, bénévolat, solidarité, dons, aide alimentaire">
+    <meta name="author" content="KHAIF Sarah">
+    
+    <!-- META RÉSEAUX SOCIAUX - Quand on partage le lien sur Facebook/WhatsApp -->
+    <meta property="og:title" content="Main dans la Main - Association Humanitaire">
+    <meta property="og:description" content="Ensemble, redonnons dignité et espoir aux personnes en précarité">
+    <meta property="og:image" content="/Assets/Images/logo.png">
+    <meta property="og:type" content="website">
+    
+    <!-- META TWITTER -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Main dans la Main - Association Humanitaire">
+    <meta name="twitter:description" content="Solidarité, Respect, Engagement">
+    
+    <!-- FAVICON - La petite icône dans l'onglet du navigateur -->
+    <link rel="icon" type="image/png" href="/Assets/Images/logo.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/Assets/Css/index.css">
+    
+    <title>Accueil - Main dans la Main | Association Humanitaire</title>
+</head>
+
+<body>
+    <!-- HEADER = Navigation + Hero Section (image principale) -->
+    <header>
+        
+        <!-- NAVIGATION = Menu du site -->
+        <nav>
+            <!-- Logo cliquable -->
+            <div class="div_logo">
+                <a href="/accueil.html">
+                    <img src="/Assets/Images/logo.png" class="logo" alt="Logo Main dans la Main - Retour à l'accueil">
+                </a>
+            </div>
+            
+            <!-- Menu de navigation -->
+            <div class="menu">
+                <ul>
+                    
+                    <li><a href="/accueil.html">Accueil</a></li>
+                    <li><a href="/pages/Action.html">Actions</a></li>
+                    <li><a href="/pages/Benevole.html">Bénévoles</a></li>
+                    <li><a href="/pages/Dons.html">Dons</a></li>
+                    <li><a href="/pages/Contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Bouton CTA -->
+            <div class="bouton">
+                <!--1 bouton doit faire quelque chose je dois pas ooublier de ajoutert 1 lien plus tard-->
+                <a href="/pages/Dons.html">
+                    <button class="cta">Faire un don</button>
+                </a>
+            </div>
+        </nav>
+        <!--le hero section ds le header mais séparé de nav-->
+        <section class="hero_section5">
+            <div class="hero5">
+                    <h1>Votre don fait la différence</h1>
+                    <p>Chaque don, même modeste, permet de fincancer : </p>
+                <div class="3img_hero"></div>
+                    <h1>Contactez-nous</h1>
+                    <p>Une question une proposition ou l’envie de vous engager ? <br>Ecrivez-nous, nous vous répondrons rapidement.</p>
+                </div>
+        </section>
+    </header>
+
+    <!------------Main avec les 3 sectionsn (aide alimentaire/lutte contre l'isolement/collectes solidaires)----------->
+    <main>
+        <!--section explication des prix + faire un don-->
+        <section class="formulaire">
+            <div class="div_formulaire">
+                <form action="" method="post">
+                    <!--prénom-->
+                    <label for="name">Prénom</label>
+                    <input type="text" id="prénom" name="prenom" required></form>
+                    <!--nom-->
+                    <label for="name">Prénom</label>
+                    <input type="text" id="nom" name="nom" required></form></input>
+                    <!--mail-->
+                    <label for="email" placeholder="mail"></label>
+                    <input type="email" placeholder="Mail" required></input>
+                    <!--textarea-->
+                    <textarea rows="4" cols="50"></textarea>
+
+                    <button type="submit">Envoyer</button>
+                </form>
+            </div>
+            </div>
+        </section>
+    </main>
+    <!--Le footer-->
+    <footer>
+        <div class="copyright">
+            <p>&copy; Khaif Sarah | Tous droits réservés</p>
+        </div>
+        <div class="mentions-legales">
+            <a href="/pages/mentions_legales.html">Mentions-légales </a>
+        </div>  
+    </footer>
+</body>
+
+</html>

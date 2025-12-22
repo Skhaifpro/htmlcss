@@ -1,0 +1,615 @@
+/* ========================================
+   RESET CSS - Réinitialise les styles par défaut du navigateur
+======================================== */
+* {
+    margin: 0;              /* Enlève toutes les marges */
+    padding: 0;             /* Enlève tous les espacements intérieurs */
+    box-sizing: border-box; /* Inclut padding et border dans la largeur/hauteur */
+}
+
+/* ========================================
+   BODY - Style général de la page
+======================================== */
+body {
+    min-height: 100vh;      /* Hauteur minimum = 100% de la hauteur de l'écran */
+    background: linear-gradient(135deg, rgb(233, 102, 15) 0%, rgb(232, 46, 157) 100%); /* Dégradé orange vers rose */
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; /* Police de caractères */
+    padding: 2%;            /* Espace autour de tout le contenu = 2% de la largeur */
+    font-size: 15px;        /* Taille de texte par défaut */
+    min-width: 1200px;      /* Largeur minimum de la page */
+}
+
+/* ========================================
+   HEADER - En-tête de la page
+======================================== */
+header {
+    min-width: 1200px;      /* Largeur minimum */
+    display: flex;          /* Active Flexbox */
+    flex-direction: column; /* Empile les éléments verticalement */
+    align-items: center;    /* Centre horizontalement */
+    margin: 0;              /* Pas de marge */
+    height: 800px;          /* Hauteur fixe */
+}
+
+/* ========== NAVIGATION ========== */
+nav {
+    width: 100%;            /* Prend toute la largeur */
+    display: flex;          /* Active Flexbox */
+    justify-content: space-between; /* Espace les éléments (logo à gauche, liens au centre, bouton à droite) */
+    gap: 30px;              /* Espace de 30px entre les éléments */
+    align-items: center;    /* Aligne verticalement au centre */
+}
+
+/* Logo */
+.logo img {
+    width: 100px;           /* Largeur du logo */
+    height: 100px;          /* Hauteur du logo */
+}
+
+/* Conteneur des liens d'ancre */
+.ancres {
+    width: 400px;           /* Largeur fixe */
+    text-decoration: none;  /* Enlève le soulignement */
+    padding: 10px;          /* Espace intérieur */
+    background-color: rgb(255, 255, 255, 0.5); /* Fond blanc semi-transparent (50% d'opacité) */
+    border-radius: 8px;     /* Coins arrondis */
+}
+
+/* Liste des liens */
+.ancres ul {
+    display: flex;          /* Met les liens en ligne horizontale */
+    justify-content: space-between; /* Espace équitablement les liens */
+    font-size: 15px;        /* Taille du texte */
+    gap: 30px;              /* Espace entre chaque lien */
+    list-style: none;       /* Enlève les puces de liste */
+}
+
+.ancres li {
+    display: flex;          /* Active Flexbox */
+}
+
+.ancres a {
+    text-decoration: none;  /* Enlève le soulignement des liens */
+    color: #333;            /* Couleur du texte gris foncé */
+    font-weight: bold;      /* Texte en gras */
+    transition: color 0.3s; /* Animation de changement de couleur */
+}
+
+.ancres a:hover {
+    color: #f539df;         /* Change la couleur en rose au survol */
+}
+
+/* Bouton d'inscription */
+.bouton button {
+    padding: 12px 25px;     /* Espace intérieur (haut/bas gauche/droite) */
+    background-color: #f539df; /* Fond rose */
+    border: none;           /* Pas de bordure */
+    border-radius: 8px;     /* Coins arrondis */
+    color: white;           /* Texte blanc */
+    font-weight: bold;      /* Texte en gras */
+    cursor: pointer;        /* Curseur en forme de main */
+    transition: all 0.3s;   /* Animation fluide */
+}
+
+.bouton button:hover {
+    transform: translateY(-2px); /* Monte de 2px au survol */
+    box-shadow: 0 5px 15px rgba(245, 57, 223, 0.4); /* Ombre rose */
+}
+
+/* ========== SECTION HERO (titre + image) ========== */
+.hero_section {
+    display: flex;          /* Active Flexbox */
+    flex-direction: column; /* Empile verticalement */
+    gap: 30px;              /* Espace de 30px entre les éléments */
+    align-items: center;    /* Centre horizontalement */
+    font-size: 30px;        /* Grande taille de texte */
+    color: rgb(252, 204, 242); /* Rose clair */
+    min-width: 1200px;      /* Largeur minimum */
+    height: 700px;          /* Hauteur fixe */
+}
+
+/* Conteneur de l'image avec rectangle rose */
+.hero_roller {
+    position: relative;     /* Crée un contexte de positionnement pour les enfants absolus */
+    display: flex;          /* Active Flexbox */
+    justify-content: center; /* Centre horizontalement */
+    align-items: center;    /* Centre verticalement */
+    margin: 50px auto;      /* Marge haut/bas de 50px, centré horizontalement */
+    width: fit-content;     /* S'adapte au contenu */
+}
+
+/* Rectangle rose derrière l'image */
+.rectangle_rose {
+    position: absolute;     /* Sort du flux normal - se positionne librement */
+    width: 1200px;          /* Largeur */
+    height: 300px;          /* Hauteur */
+    background-color: #f539df; /* Rose */
+    border-radius: 30px;    /* Coins très arrondis */
+    top: 80px;              /* Décale de 80px vers le bas */
+    left: -80px;            /* Décale de 80px vers la gauche (valeur négative) */
+    z-index: 1;             /* Ordre d'empilement : derrière l'image */
+}
+
+/* Conteneur de l'image */
+.img_roller {
+    position: relative;     /* Crée un contexte de z-index */
+    min-width: 500px;       /* Largeur minimum */
+    height: 450px;          /* Hauteur */
+    overflow: hidden;       /* Cache ce qui dépasse */
+    z-index: 2;             /* Ordre d'empilement : devant le rectangle */
+}
+
+/* L'image elle-même */
+.img_roller img {
+    width: 100%;            /* Prend 100% de la largeur du conteneur */
+    height: 100%;           /* Prend 100% de la hauteur du conteneur */
+    object-fit: cover;      /* Remplit l'espace en coupant si nécessaire */
+    border-radius: 200px 0 200px 0; /* Coins arrondis personnalisés (haut-gauche, haut-droit, bas-droit, bas-gauche) */
+}
+
+/* ========================================
+   MAIN - Contenu principal
+======================================== */
+main {
+    min-width: 1200px;      /* Largeur minimum */
+}
+
+/* ========================================
+   SECTION "QUI SOMMES-NOUS"
+======================================== */
+.identite_club {
+    text-align: center;     /* Centre tout le texte */
+    min-width: 1200px;      /* Largeur minimum */
+    min-height: 450px;      /* ✅ CORRIGÉ : min-height au lieu de height pour s'adapter au contenu */
+    padding: 40px 20px;     /* ✅ AJOUTÉ : Espace intérieur */
+}
+
+.identite_club h2 {
+    margin-bottom: 40px;    /* Espace de 40px sous le titre */
+    font-weight: bold;      /* Texte en gras */
+    font-size: 2.5em;       /* ✅ AJOUTÉ : Grande taille */
+}
+
+.identite_club p {
+    line-height: 1.8;       /* Espacement entre les lignes (1.8 fois la taille du texte) */
+    margin-bottom: 20px;    /* Espace de 20px sous chaque paragraphe */
+    max-width: 700px;       /* ✅ CORRIGÉ : max-width au lieu de min-width */
+    margin-left: auto;      /* ✅ AJOUTÉ : Centre le paragraphe */
+    margin-right: auto;     /* ✅ AJOUTÉ : Centre le paragraphe */
+}
+
+/* ========================================
+   SECTION AGE (Tableau adultes/enfants)
+======================================== */
+.age {
+    min-width: 1200px;      /* Largeur minimum */
+    min-height: 600px;      /* ✅ CORRIGÉ : min-height pour s'adapter */
+    gap: 20px;              /* Espace entre les éléments */
+    display: flex;          /* Active Flexbox */
+    justify-content: center; /* ✅ AJOUTÉ : Centre le contenu */
+    margin-top: 30px;       /* Marge en haut */
+    border: 2px solid white; /* Bordure blanche de 2px */
+    border-radius: 15px;    /* ✅ AJOUTÉ : Coins arrondis */
+    padding: 35px;          /* Espace intérieur */
+}
+
+.ages {
+    display: flex;          /* Active Flexbox */
+    width: 100%;            /* ✅ AJOUTÉ : Prend toute la largeur */
+}
+
+/* ✅ AJOUTÉ : Style du tableau */
+table {
+    width: 100%;            /* Prend toute la largeur */
+    border-collapse: collapse; /* Fusionne les bordures */
+}
+
+/* En-têtes du tableau */
+.h_choix th {
+    font-size: 35px;        /* Grande taille */
+    padding-bottom: 25px;   /* ✅ CORRIGÉ : padding au lieu de margin */
+    text-align: center;     /* Centre le texte */
+    border-right: 3px solid white; /* ✅ AJOUTÉ : Ligne verticale entre les colonnes */
+}
+
+.h_choix th:last-child {
+    border-right: none;     /* ✅ AJOUTÉ : Enlève la bordure de la dernière colonne */
+}
+
+/* Cellules du tableau */
+.p_choix td {
+    line-height: 1.8;       /* Espacement entre les lignes */
+    text-align: center;     /* Centre le texte */
+    padding: 35px;          /* Espace intérieur */
+    border-right: 3px solid white; /* ✅ AJOUTÉ : Ligne verticale entre les colonnes */
+}
+
+.p_choix td:last-child {
+    border-right: none;     /* ✅ AJOUTÉ : Enlève la bordure de la dernière colonne */
+}
+
+/* ========================================
+   SECTION NIVEAUX (Cartes débutant/intermédiaire/pro)
+======================================== */
+.niveaux {
+    min-width: 1200px;      /* Largeur minimum */
+    min-height: 600px;      /* ✅ CORRIGÉ : min-height */
+    display: flex;          /* Active Flexbox */
+    justify-content: space-around; /* Espace équitablement les cartes */
+    align-items: center;    /* Centre verticalement */
+    padding: 40px 20px;     /* ✅ AJOUTÉ : Espace intérieur */
+}
+
+/* ✅ OPTIMISÉ : Un seul style pour toutes les cartes */
+.carte_debutant,
+.carte_intermediaire,
+.carte_pro {
+    background-color: rgb(255, 255, 255, 0.5); /* Fond blanc semi-transparent */
+    border-radius: 20px;    /* Coins arrondis */
+    width: 300px;           /* Largeur */
+    min-height: 260px;      /* ✅ CORRIGÉ : min-height pour s'adapter au contenu */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); /* Ombre portée */
+    padding: 25px;          /* Espace intérieur */
+    transition: transform 0.3s; /* ✅ AJOUTÉ : Animation */
+}
+
+/* ✅ AJOUTÉ : Effet au survol des cartes */
+.carte_debutant:hover,
+.carte_intermediaire:hover,
+.carte_pro:hover {
+    transform: translateY(-5px); /* Monte de 5px au survol */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3); /* Ombre plus prononcée */
+}
+
+/* Titres des cartes */
+.nvx_h2 {
+    margin-bottom: 20px;    /* ✅ CORRIGÉ : 60px était trop (laissait trop d'espace vide) */
+    text-align: center;     /* Centre le texte */
+    font-size: 1.8em;       /* ✅ AJOUTÉ : Taille du titre */
+}
+
+/* ✅ AJOUTÉ : Style des paragraphes dans les cartes */
+.carte_debutant p,
+.carte_intermediaire p,
+.carte_pro p {
+    line-height: 1.6;       /* Espacement entre les lignes */
+    margin-bottom: 10px;    /* Espace entre les paragraphes */
+}
+
+/* ========================================
+   SECTION TÉMOIGNAGES (Carrousel)
+======================================== */
+.temoignages {
+    min-width: 1200px;      /* Largeur minimum */
+    min-height: 500px;      /* ✅ CORRIGÉ : min-height */
+    display: flex;          /* Active Flexbox */
+    flex-direction: column; /* Empile verticalement */
+    align-items: center;    /* Centre horizontalement */
+    padding: 50px 20px;     /* Espace intérieur */
+}
+
+.temoignages h2 {
+    margin-bottom: 40px;    /* Espace sous le titre */
+    font-size: 2.5em;       /* Grande taille */
+}
+
+/* Cache les inputs radio (mais ils restent fonctionnels pour le carrousel) */
+.temoignages input[type="radio"] {
+    display: none;          /* Invisible */
+}
+
+/* Conteneur du carrousel */
+.carousel-container {
+    position: relative;     /* Crée un contexte de positionnement */
+    overflow: hidden;       /* Cache les témoignages qui dépassent */
+    width: 100%;            /* Prend toute la largeur */
+    max-width: 800px;       /* Largeur maximum */
+    margin: 0 auto;         /* Centre horizontalement */
+}
+
+/* Wrapper qui contient tous les témoignages en ligne */
+.carousel-wrap {
+    display: flex;          /* Met les témoignages en ligne horizontale */
+    transition: transform 0.5s ease-in-out; /* Animation fluide de 0.5 secondes quand on change de slide */
+}
+
+/* Chaque témoignage individuel */
+.temoignage-item {
+    min-width: 100%;        /* IMPORTANT : Chaque témoignage prend 100% de la largeur = on ne voit qu'un seul à la fois */
+    padding: 40px;          /* Espace intérieur */
+    text-align: center;     /* Centre le texte */
+    flex-shrink: 0;         /* IMPORTANT : Empêche les témoignages de rétrécir */
+}
+
+/* Citation du témoignage */
+.temoignage-item blockquote {
+    font-size: 1.3em;       /* Taille du texte */
+    font-style: italic;     /* En italique */
+    margin-bottom: 20px;    /* Espace sous la citation */
+    color: #333;            /* Gris foncé */
+}
+
+/* Nom de l'auteur */
+.auteur {
+    font-weight: bold;      /* En gras */
+    color: #000;            /* Noir */
+}
+
+/* Points de navigation (les 3 petits cercles) */
+.carousel-points {
+    display: flex;          /* Met les points en ligne */
+    justify-content: center; /* Centre les points */
+    gap: 15px;              /* Espace de 15px entre chaque point */
+    margin-top: 30px;       /* Espace au-dessus */
+}
+
+/* Style de chaque point */
+.carousel-points label {
+    width: 15px;            /* Largeur */
+    height: 15px;           /* Hauteur */
+    border-radius: 50%;     /* Cercle parfait (50% = arrondi total) */
+    background: rgba(255, 255, 255, 0.5); /* Blanc semi-transparent */
+    cursor: pointer;        /* Curseur en forme de main = cliquable */
+    transition: all 0.3s;   /* Animation douce de 0.3 secondes */
+}
+
+/* Effet au survol d'un point */
+.carousel-points label:hover {
+    background: rgba(255, 255, 255, 0.8); /* Plus blanc */
+    transform: scale(1.2);  /* Grossit de 20% (1.2 = 120% de la taille) */
+}
+
+/* Déplacement du carrousel selon le bouton radio coché */
+/* Quand slide1 est coché = affiche le 1er témoignage */
+#slide1:checked ~ .carousel-container .carousel-wrap {
+    transform: translateX(0%); /* Position de départ (pas de déplacement) */
+}
+
+/* Quand slide2 est coché = affiche le 2ème témoignage */
+#slide2:checked ~ .carousel-container .carousel-wrap {
+    transform: translateX(-100%); /* Décale de 100% vers la gauche (fait glisser) */
+}
+
+/* Quand slide3 est coché = affiche le 3ème témoignage */
+#slide3:checked ~ .carousel-container .carousel-wrap {
+    transform: translateX(-200%); /* Décale de 200% vers la gauche */
+}
+
+/* Style du point actif (celui qui est sélectionné) */
+#slide1:checked ~ .carousel-points label[for="slide1"],
+#slide2:checked ~ .carousel-points label[for="slide2"],
+#slide3:checked ~ .carousel-points label[for="slide3"] {
+    background: white;      /* Blanc pur (pas transparent) */
+    transform: scale(1.4);  /* Grossit de 40% pour montrer qu'il est actif */
+}
+
+/* ========================================
+   SECTION FORMULAIRE
+======================================== */
+.formulaire {
+    min-width: 1200px;      /* Largeur minimum */
+    min-height: 600px;      /* Hauteur minimum */
+    display: flex;          /* Active Flexbox */
+    flex-direction: column; /* Empile verticalement */
+    align-items: center;    /* Centre horizontalement */
+    justify-content: center; /* Centre verticalement */
+    padding: 60px 20px;     /* Espace intérieur */
+}
+
+/* Titre du formulaire */
+.formulaire h3 {
+    font-size: 2.2em;       /* Grande taille */
+    color: #fff;            /* Blanc */
+    margin-bottom: 40px;    /* Espace sous le titre */
+    text-align: center;     /* Centre le texte */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Ombre pour meilleure lisibilité */
+}
+
+/* Conteneur blanc du formulaire */
+.formu_div {
+    background: rgba(255, 255, 255, 0.95); /* Fond blanc presque opaque */
+    padding: 50px;          /* Espace intérieur */
+    border-radius: 20px;    /* Coins arrondis */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); /* Grande ombre portée */
+    width: 100%;            /* Prend 100% de son conteneur */
+    max-width: 500px;       /* Largeur maximum de 500px */
+}
+
+/* Le formulaire lui-même */
+form {
+    display: flex;          /* Active Flexbox */
+    flex-direction: column; /* Empile les champs verticalement */
+    gap: 20px;              /* Espace de 20px entre chaque champ */
+}
+
+/* Tous les labels (étiquettes des champs) */
+label {
+    font-weight: bold;      /* Texte en gras */
+    color: #333;            /* Gris foncé */
+    font-size: 1.1em;       /* Taille du texte */
+}
+
+/* Tous les champs de saisie (texte, email, date) */
+input[type="text"],
+input[type="email"],
+input[type="date"] {
+    width: 100%;            /* Prend toute la largeur */
+    padding: 15px;          /* Espace intérieur */
+    border: 2px solid #ddd; /* Bordure grise claire */
+    border-radius: 10px;    /* Coins arrondis */
+    font-size: 1em;         /* Taille du texte */
+    transition: all 0.3s;   /* Animation de 0.3 secondes */
+    background: #fff;       /* Fond blanc */
+}
+
+/* Effet quand on clique dans un champ (état "focus") */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus {
+    outline: none;          /* Enlève le contour bleu par défaut du navigateur */
+    border-color: #f539df;  /* Bordure devient rose */
+    box-shadow: 0 0 10px rgba(245, 57, 223, 0.3); /* Ombre lumineuse rose */
+    transform: scale(1.02); /* Grossit légèrement (102% de la taille) */
+}
+
+/* Groupe des boutons radio (Enfant/Adulte) */
+.radio-group {
+    display: flex;          /* Met les options en ligne */
+    gap: 30px;              /* Espace de 30px entre les options */
+    margin: 10px 0;         /* Marge en haut et en bas */
+}
+
+/* Les boutons radio eux-mêmes */
+input[type="radio"] {
+    width: 20px;            /* Largeur */
+    height: 20px;           /* Hauteur */
+    cursor: pointer;        /* Curseur en forme de main */
+    accent-color: #f539df;  /* Couleur rose quand coché (propriété moderne) */
+}
+
+/* Labels à côté des boutons radio */
+input[type="radio"] + label {
+    cursor: pointer;        /* Curseur en forme de main */
+    font-weight: normal;    /* Pas en gras (contrairement aux autres labels) */
+    margin-left: 8px;       /* Petit espace après le bouton radio */
+}
+
+/* Bouton d'envoi */
+button[type="submit"],
+button[type="inscription"] {
+    width: 100%;            /* Prend toute la largeur */
+    padding: 18px;          /* Espace intérieur */
+    background: linear-gradient(135deg, #f539df, #ff6b9d); /* Dégradé rose */
+    color: white;           /* Texte blanc */
+    border: none;           /* Pas de bordure */
+    border-radius: 10px;    /* Coins arrondis */
+    font-size: 1.2em;       /* Grande taille de texte */
+    font-weight: bold;      /* Texte en gras */
+    cursor: pointer;        /* Curseur en forme de main */
+    transition: all 0.3s;   /* Animation */
+    margin-top: 10px;       /* Espace au-dessus */
+}
+
+/* Effet au survol du bouton */
+button[type="submit"]:hover,
+button[type="inscription"]:hover {
+    transform: translateY(-3px); /* Monte de 3px */
+    box-shadow: 0 10px 25px rgba(245, 57, 223, 0.4); /* Ombre rose prononcée */
+}
+
+/* Effet quand on clique sur le bouton (état "active") */
+button[type="submit"]:active,
+button[type="inscription"]:active {
+    transform: translateY(0); /* Retour à la position normale */
+}
+
+/* ========================================
+   FOOTER - Pied de page
+======================================== */
+footer {
+    display: flex;          /* Active Flexbox */
+    justify-content: space-around; /* ✅ CORRIGÉ : space-around au lieu de center */
+    align-items: center;    /* Aligne verticalement */
+    padding: 30px 20px;     /* ✅ AJOUTÉ : Espace intérieur */
+    margin-top: 50px;       /* ✅ AJOUTÉ : Marge en haut */
+    background-color: rgba(0, 0, 0, 0.2); /* ✅ AJOUTÉ : Fond sombre transparent */
+    border-radius: 15px;    /* ✅ AJOUTÉ : Coins arrondis */
+}
+
+/* ✅ AJOUTÉ : Style des liens du footer */
+footer a {
+    color: white;           /* Texte blanc */
+    text-decoration: none;  /* Pas de soulignement */
+    transition: color 0.3s; /* Animation */
+}
+
+footer a:hover {
+    color: #f539df;         /* Rose au survol */
+}
+
+/* ✅ AJOUTÉ : Style du copyright */
+footer p {
+    color: white;           /* Texte blanc */
+    font-size: 0.9em;       /* Petite taille */
+}
+
+/* ========================================
+   RESPONSIVE - Adaptation aux petits écrans
+======================================== */
+
+/* Tablettes et petits ordinateurs (max 1200px) */
+@media (max-width: 1200px) {
+    body {
+        min-width: auto;    /* Enlève la largeur minimum */
+        padding: 1%;        /* Réduit le padding */
+    }
+    
+    header, main, .hero_section, .identite_club, .age, .niveaux, .temoignages, .formulaire {
+        min-width: auto;    /* Enlève toutes les largeurs minimum fixes */
+        width: 100%;        /* Prend 100% de la largeur */
+    }
+    
+    .hero_section {
+        height: auto;       /* Hauteur automatique */
+    }
+    
+    .rectangle_rose {
+        width: 100%;        /* Rectangle s'adapte */
+    }
+    
+    .niveaux {
+        flex-direction: column; /* Empile les cartes verticalement */
+        gap: 20px;          /* Espace entre les cartes */
+    }
+}
+
+/* Smartphones (max 768px) */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column; /* Empile logo, liens, bouton verticalement */
+        gap: 15px;
+    }
+    
+    .ancres {
+        width: 100%;        /* Prend toute la largeur */
+    }
+    
+    .ancres ul {
+        flex-wrap: wrap;    /* Permet aux liens de passer à la ligne */
+        justify-content: center;
+    }
+    
+    .hero_section h1 {
+        font-size: 2em;     /* Réduit la taille du titre */
+    }
+    
+    .img_roller {
+        min-width: 300px;   /* Réduit la taille de l'image */
+        height: 300px;
+    }
+    
+    .identite_club h2, .temoignages h2 {
+        font-size: 1.8em;   /* Réduit les titres */
+    }
+    
+    .age {
+        padding: 20px;
+    }
+    
+    table {
+        font-size: 0.9em;   /* Réduit le texte du tableau */
+    }
+    
+    .h_choix th {
+        font-size: 1.5em;
+    }
+    
+    .formu_div {
+        padding: 30px;      /* Réduit le padding du formulaire */
+    }
+    
+    footer {
+        flex-direction: column; /* Empile les éléments du footer */
+        gap: 15px;
+    }
+}
